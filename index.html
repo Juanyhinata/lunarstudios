@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Lunar Web Studio - Desarrollo de sistemas web administrativos personalizados en tiempo récord. Más de 20 años de experiencia.">
+    <meta name="keywords"
+        content="desarrollo web, sistemas administrativos, PHP, PostgreSQL, mesa de ayuda, CRM, digitalización">
+    <meta name="author" content="Lunar Web Studio">
+    <title>Lunar Web Studio - Sistemas Web Administrativos en Tiempo Récord</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="luinar.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Reset y Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --gold: #d4af37;
+            --gold-light: #eab308;
+            --text-light: #f1f5f9;
+            --text-gray: #cbd5e1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2642 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Tipografía */
+        h1,
+        h2,
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Contenedor General */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            min-height: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 100px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-container img {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(212, 175, 55, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Sobre Mí */
+        .about {
+            background: var(--bg-card);
+            box-shadow: var(--shadow);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* Proyectos */
+        .projects {
+            background: var(--bg-card);
+        }
+
+        .project-item {
+            background: var(--bg-dark);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+
+        .project-item h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .project-item p {
+            color: var(--text-gray);
+        }
+
+        /* Tecnologías */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .tech-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .tech-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Contacto */
+        .contact {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2642 100%);
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-text {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: var(--text-gray);
+        }
+
+        .contact-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        footer p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 80px 20px 60px;
+            }
+
+            .services-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 30px 20px;
+            }
+
+            h2::after {
+                width: 80%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-container img {
+                max-width: 180px;
+            }
+
+            .service-card,
+            .project-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="Lunar Web Studio Logo">
+            </div>
+            <h1>LUNAR WEB STUDIO</h1>
+            <p class="hero-subtitle">Desarrollo de sitios y sistemas web administrativos personalizados en tiempo récord
+            </p>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section class="about" id="sobre-mi">
+        <div class="container">
+            <h2>Sobre Mí</h2>
+            <div class="about-content">
+                <p>
+                    Técnico en informática con <strong>más de 20 años de experiencia</strong> en el desarrollo de
+                    soluciones web que transforman la manera en que las organizaciones trabajan.
+                </p>
+                <p>
+                    Desde 2008 sirviendo a la sociedad mexicana. Tuve el honor de trabajar para el <strong>INE en la
+                        Ciudad de México</strong>, donde creé un sistema web local que alojaba múltiples archivos y
+                    <strong>eliminó completamente el traslado físico de papel en toda la ciudad</strong>, digitalizando
+                    procesos clave que impactaron positivamente a miles de personas.
+                </p>
+                <p>
+                    Hoy, con <strong>Lunar Web Studio</strong>, ayudo a empresas y comercios a optimizar sus procesos
+                    con soluciones digitales a medida, aplicando toda la experiencia adquirida en proyectos de alto
+                    impacto.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2>Servicios Principales</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Sitios Web Administrativos</h3>
+                    <p>Sistemas 100% personalizados: paneles de control, intranets, CRM internos adaptados a las
+                        necesidades específicas de tu negocio.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Mesa de Ayuda Completa</h3>
+                    <p>Gestores de tickets con base de conocimiento, seguimiento de incidencias, estatus en tiempo real
+                        y métricas medibles para tu equipo.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Plataformas Campus</h3>
+                    <p>Sistemas de capacitación para clientes con explicación de productos, tutoriales en vivo y
+                        seguimiento de progreso.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Reemplazo de Excels</h3>
+                    <p>Convertimos tus hojas de cálculo complicadas en sistemas web intuitivos, seguros y escalables.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Optimización SEO Avanzada</h3>
+                    <p>Mejora del posicionamiento de tu sitio web para alcanzar a más clientes potenciales de forma
+                        orgánica.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Mejora de Procesos</h3>
+                    <p>Optimización continua de procesos de calidad adaptados a las necesidades únicas de tu negocio.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos Destacados -->
+    <section class="projects" id="proyectos">
+        <div class="container">
+            <h2>Proyectos Destacados</h2>
+
+            <div class="project-item">
+                <h3>1. Sistema para el INE (CDMX)</h3>
+                <p>Digitalización total de documentos y eliminación de papel en toda la Ciudad de México. Sistema web
+                    local que permitió el almacenamiento y gestión eficiente de múltiples archivos, transformando por
+                    completo los procesos administrativos.</p>
+            </div>
+
+            <div class="project-item">
+                <h3>2. Mesa de Ayuda Empresarial</h3>
+                <p>Plataforma completa de seguimiento de tickets con asignación automática de técnicos, portal para
+                    clientes con estatus en tiempo real y generación de métricas mensuales para la toma de decisiones.
+                </p>
+            </div>
+
+            <div class="project-item">
+                <h3>3. Campus de Capacitación</h3>
+                <p>Plataforma educativa diseñada para que clientes conozcan productos y servicios a través de tutoriales
+                    en tiempo real, videos explicativos y recursos descargables organizados por módulos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologías -->
+    <section class="technologies" id="tecnologias">
+        <div class="container">
+            <h2>Tecnologías</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>Código Limpio</h3>
+                    <p>PHP, JavaScript, PostgreSQL, HTML5, CSS3</p>
+                </div>
+
+                <div class="tech-card">
+                    <h3>100% Propiedad del Cliente</h3>
+                    <p>Sin frameworks con licencias ni pagos de derechos de autor. Todo el código es tuyo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-intro">
+                    <h2>Contacto</h2>
+                    <p class="cta-text">¡Transformemos tu negocio hoy mismo!</p>
+                </div>
+
+                <form action="https://formspree.io/f/tu-codigo" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar</button>
+                </form>
+
+                <div class="contact-info">
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/5215512345678" target="_blank">+52 55 1234
+                            5678</a></p>
+                    <p><strong>Email:</strong> <a
+                            href="mailto:contacto@lunarwebstudio.com">contacto@lunarwebstudio.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Lunar Web Studio © 2025</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
